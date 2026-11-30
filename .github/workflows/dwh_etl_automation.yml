@@ -1,0 +1,68 @@
+name: Automated PLTS Data Warehouse ETL Pipeline
+
+on:
+  schedule:
+    # Berjalan otomatis setiap hari pukul 01:00 UTC (08:00 WIB)
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  etl-data-warehouse:
+    name: Extract, Transform, Load & Validate DWH
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Jalankan Unit & Integration Tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Eksekusi Pipeline ETL Non-OLTP (IoT + Open-Meteo API + CSV)
+        run: python -m src.main
+
+      - name: Validasi Integritas Data Warehouse (SQLite Star Schema)
+        run: |
+          python -c "
+          import sqlite3
+          conn = sqlite3.connect('warehouse/dwh_plts.db')
+          fact_count = conn.execute('SELECT COUNT(*) FROM fact_energi_harian').fetchone()[0]
+          null_pr = conn.execute('SELECT COUNT(*) FROM fact_energi_harian WHERE performance_ratio_pct IS NULL').fetchone()[0]
+          assert fact_count > 0, 'Tabel fakta kosong!'
+          assert null_pr == 0, 'Terdapat nilai NULL pada performance_ratio_pct!'
+          print(f'Validasi DWH Sukses: {fact_count} baris fakta, 0 NULL KPI.')
+          "
+
+      - name: Upload DWH Database, Ekspor CSV & Laporan OLAP sebagai Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: plts-data-warehouse-output
+          path: |
+            warehouse/dwh_plts.db
+            warehouse/exports/*.csv
+            reports/laporan_eksekutif_dwh.md
+          retention-days: 30
+
+      - name: Commit Pembaruan Data Warehouse & Laporan Otomatis
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add warehouse/ reports/
+          if git diff --staged --quiet; then
+            echo "Tidak ada perubahan pada Data Warehouse."
+          else
+            git commit -m "chore(dwh): automated daily ETL run & OLAP report update"
+            git push
+          fi
