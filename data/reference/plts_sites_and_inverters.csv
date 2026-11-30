@@ -1,0 +1,7 @@
+kode_site,nama_site,provinsi,latitude,longitude,kapasitas_total_mwp,faktor_emisi_grid,inverter_id,blok_array,merek_inverter,kapasitas_kw,tipe_panel,luas_array_m2,efisiensi_panel
+CIRATA-01,PLTS Terapung Cirata,Jawa Barat,-6.7005,107.3589,145.0,0.85,INV-CRT-A1,Blok-A1,Huawei SUN2000-215KTL,215.0,Monocrystalline Bifacial 550Wp,1000.0,0.215
+CIRATA-01,PLTS Terapung Cirata,Jawa Barat,-6.7005,107.3589,145.0,0.85,INV-CRT-A2,Blok-A2,Huawei SUN2000-215KTL,215.0,Monocrystalline Bifacial 550Wp,1000.0,0.215
+LIKUPANG-02,PLTS Likupang Minahasa,Sulawesi Utara,1.6742,125.0528,21.0,0.78,INV-LKP-B1,Blok-B1,SMA Sunny Central 250,250.0,Monocrystalline PERC 540Wp,1160.0,0.210
+LIKUPANG-02,PLTS Likupang Minahasa,Sulawesi Utara,1.6742,125.0528,21.0,0.78,INV-LKP-B2,Blok-B2,SMA Sunny Central 250,250.0,Monocrystalline PERC 540Wp,1160.0,0.210
+BALI-03,PLTS Karangasem Bali Timur,Bali,-8.3405,115.6122,25.0,0.82,INV-BLI-C1,Blok-C1,Sungrow SG250HX,250.0,N-Type TOPCon 575Wp,1100.0,0.223
+BALI-03,PLTS Karangasem Bali Timur,Bali,-8.3405,115.6122,25.0,0.82,INV-BLI-C2,Blok-C2,Sungrow SG250HX,250.0,N-Type TOPCon 575Wp,1100.0,0.223

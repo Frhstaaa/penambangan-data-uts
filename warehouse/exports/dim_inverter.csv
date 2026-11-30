@@ -1,0 +1,7 @@
+inverter_key,inverter_id,kode_site,blok_array,merek_inverter,kapasitas_kw,tipe_panel,luas_array_m2,efisiensi_panel
+1,INV-CRT-A1,CIRATA-01,Blok-A1,Huawei SUN2000-215KTL,215.0,Monocrystalline Bifacial 550Wp,1000.0,0.215
+2,INV-CRT-A2,CIRATA-01,Blok-A2,Huawei SUN2000-215KTL,215.0,Monocrystalline Bifacial 550Wp,1000.0,0.215
+3,INV-LKP-B1,LIKUPANG-02,Blok-B1,SMA Sunny Central 250,250.0,Monocrystalline PERC 540Wp,1160.0,0.21
+4,INV-LKP-B2,LIKUPANG-02,Blok-B2,SMA Sunny Central 250,250.0,Monocrystalline PERC 540Wp,1160.0,0.21
+5,INV-BLI-C1,BALI-03,Blok-C1,Sungrow SG250HX,250.0,N-Type TOPCon 575Wp,1100.0,0.223
+6,INV-BLI-C2,BALI-03,Blok-C2,Sungrow SG250HX,250.0,N-Type TOPCon 575Wp,1100.0,0.223

@@ -1,0 +1,5 @@
+cuaca_key,kode_kondisi,kategori_iradiasi,kategori_awan,kategori_suhu_udara
+1,TIN-MEN-NOR,Tinggi,Mendung,Normal
+2,TIN-MEN-PAN,Tinggi,Mendung,Panas Ekstrem
+3,SED-MEN-NOR,Sedang,Mendung,Normal
+4,TIN-BER-PAN,Tinggi,Berawan Sebagian,Panas Ekstrem

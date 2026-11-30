@@ -1,0 +1,4 @@
+lokasi_key,kode_site,nama_site,provinsi,latitude,longitude,kapasitas_total_mwp,faktor_emisi_grid
+1,CIRATA-01,PLTS Terapung Cirata,Jawa Barat,-6.7005,107.3589,145.0,0.85
+2,LIKUPANG-02,PLTS Likupang Minahasa,Sulawesi Utara,1.6742,125.0528,21.0,0.78
+3,BALI-03,PLTS Karangasem Bali Timur,Bali,-8.3405,115.6122,25.0,0.82
